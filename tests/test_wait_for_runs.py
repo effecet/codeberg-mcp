@@ -8,6 +8,7 @@ server._wait_now / server._wait_sleep so no real time passes.
 from __future__ import annotations
 
 import asyncio
+import json
 
 import httpx
 import pytest
@@ -689,7 +690,7 @@ async def test_progress_reaches_a_real_mcp_client(fake_accounts, respx_mock, clo
         )
 
     assert not result.is_error
-    assert '"outcome": "done"' in result.content[0].text
+    assert json.loads(result.content[0].text)["outcome"] == "done"
     assert seen == [(0, 600, "0/1 runs finished")]
 
 
@@ -715,4 +716,4 @@ async def test_a_client_without_a_progress_token_still_gets_its_result(
         )
 
     assert not result.is_error
-    assert '"outcome": "done"' in result.content[0].text
+    assert json.loads(result.content[0].text)["outcome"] == "done"
